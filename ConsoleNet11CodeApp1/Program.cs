@@ -1,4 +1,5 @@
-﻿using ConsoleNet11CodeApp1.Classes.Core;
+﻿using ConsoleNet11CodeApp1.Classes;
+using ConsoleNet11CodeApp1.Classes.Core;
 using ConsoleNet11CodeApp1.Models;
 using Serilog;
 using Spectre.Console;
@@ -20,9 +21,24 @@ internal partial class Program
         DisplayWithIndex();
         UnionHandleProductLookup();
         ManualUnionExample();
+        NextValueDemo();
+        SpectreConsoleHelpers.ExitPrompt(Justify.Left );
         
+    }
+
+    private static void NextValueDemo()
+    {
+
+        SpectreConsoleHelpers.PrintPink();
         
-        
+        List<string> values = ["AQW123", "WUOP1", "ER67"];
+
+        foreach (var value in values)
+        {
+            var sender = value;
+            Helpers.NextValue(ref sender);
+            AnsiConsole.MarkupLine($"[green]{value}[/] Next value: [yellow]{sender}[/]");
+        }    
     }
 
     private static void GenerateNext()

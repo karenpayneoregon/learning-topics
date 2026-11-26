@@ -1,4 +1,6 @@
-﻿namespace ClassLibrary1;
+﻿using System.Text.Json;
+
+namespace ClassLibrary1;
 
 /// <summary>
 /// Thread safe singleton responsible for creating
@@ -12,21 +14,35 @@ public sealed class ReferenceIncrementer
     public static ReferenceIncrementer Instance => Lazy.Value;
 
     private List<int> _baseList = [];
-    public int Count { get; set; } 
+    public int Count { get; set; }
+
+    public static int GetReferenceCount()
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText("appsettings.json"));
+
+        return document.RootElement[nameof(ReferenceIncrementer)][nameof(Count)].GetInt32();
+    }
 
     /// <summary>
-    /// Populate HashSet with random numbers.
-    /// HastSet items are unique.
+    /// Initializes the internal list with a sequence of integers starting from 1 up to the reference count.
     /// </summary>
+    /// <remarks>
+    /// This method retrieves the reference count from the application settings and populates the internal list.
+    /// It is used internally to reset or initialize the list.
+    /// </remarks>
     private void CreateList()
     {
         _baseList = [];
 
-        for (var index = 1; index < Count; index++)
+        var count = GetReferenceCount();
+
+        for (var index = 1; index < count; index++)
         {
             _baseList.Add(index);
         }
     }
+
+
     /// <summary>
     /// Return a left padded number prefix with REF: 0001
     /// .Any ask if there are any values when called.

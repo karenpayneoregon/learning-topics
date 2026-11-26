@@ -16,8 +16,7 @@ internal partial class Program
         EmployeeOrManager manager = new Manager("Jane", "Smith", "Sales");
 
 
-        ReferenceIncrementer.Instance.Count = 400;
-        for (int index = 0; index < 5; index++)
+        for (int index = 0; index < 15; index++)
         {
             Console.WriteLine(ReferenceIncrementer.Instance.GetReferenceValue());
         }
@@ -93,9 +92,10 @@ internal partial class Program
         using var document = JsonDocument.Parse(File.ReadAllText("appsettings.json"));
 
         var connectionString = document.RootElement
-                [nameof(AppSettings.ConnectionStrings)][nameof(ConnectionStrings.MainConnection)]
+            .GetProperty(nameof(AppSettings.ConnectionStrings))
+            .GetProperty(nameof(ConnectionStrings.MainConnection))
             .GetString()!;
-        
+
         return connectionString;
     }
 

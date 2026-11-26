@@ -1,4 +1,5 @@
-﻿using ConsoleNet11CodeApp1.Classes;
+﻿using System.Text.Json;
+using ConsoleNet11CodeApp1.Classes;
 using ConsoleNet11CodeApp1.Classes.Core;
 using ConsoleNet11CodeApp1.Models;
 using Serilog;
@@ -13,15 +14,15 @@ internal partial class Program
         EmployeeOrManager employee = new Employee("John", "Doe");
         EmployeeOrManager manager = new Manager("Jane", "Smith", "Sales");
 
-        GenerateNext();
+        //GenerateNext();
 
         IndexerDemo();
         
-        ClosedHierarchyProcessSensorsAndReports();
-        DisplayWithIndex();
-        UnionHandleProductLookup();
-        ManualUnionExample();
-        NextValueDemo();
+        //ClosedHierarchyProcessSensorsAndReports();
+        //DisplayWithIndex();
+        //UnionHandleProductLookup();
+        //ManualUnionExample();
+        //NextValueDemo();
         SpectreConsoleHelpers.ExitPrompt(Justify.Left );
         
     }
@@ -69,6 +70,25 @@ internal partial class Program
         AnsiConsole.MarkupLine($"[green]First:[/] [yellow]{names[0]}[/]");
         
         AnsiConsole.MarkupLine($"[green]Last:[/] [yellow]{names[^1]}[/]");
+
+        
+        var connectionString = IndexerGetConnectionString();
+
+        AnsiConsole.MarkupLine($"[green]Connection String:[/] [yellow]{connectionString}[/]");
+    }
+
+    private static string IndexerGetConnectionString()
+    {
+
+        SpectreConsoleHelpers.PrintPink();
+        
+        using var document = JsonDocument.Parse(File.ReadAllText("appsettings.json"));
+
+        string connectionString = document.RootElement
+                [nameof(AppSettings.ConnectionStrings)]
+            [nameof(ConnectionStrings.MainConnection)]
+            .GetString()!;
+        return connectionString;
     }
 
     private static void ClosedHierarchyProcessSensorsAndReports()

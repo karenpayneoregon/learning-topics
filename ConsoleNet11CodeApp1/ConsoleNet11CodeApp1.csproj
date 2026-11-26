@@ -62,6 +62,10 @@
     <PackageReference Include="Spectre.Console.Json" Version="0.54.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ClassLibrary1\ClassLibrary1.csproj" />
+  </ItemGroup>
+
 
   <ItemGroup>
     <None Update="appsettings.json">

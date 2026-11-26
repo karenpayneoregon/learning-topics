@@ -1,4 +1,6 @@
-﻿namespace ConsoleNet11CodeApp1.Classes;
+﻿using System.Text.Json;
+
+namespace ConsoleNet11CodeApp1.Classes;
 
 /// <summary>
 /// Provides extension methods for <see cref="System.Collections.Generic.IEnumerable{T}"/>.
@@ -21,5 +23,15 @@ public static class EnumerableExtensions
         /// Some developers might want a bounds check
         /// </remarks>
         public T this[int index] => sender.ElementAt(index);
+    }
+
+}
+
+public static class JsonElementExtensions
+{
+    extension(JsonElement e)
+    {
+        public JsonElement this[string propertyName] 
+            => e.GetProperty(propertyName);
     }
 }

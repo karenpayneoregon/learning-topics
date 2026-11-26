@@ -203,6 +203,7 @@
     <File Path="shortcuts.md" />
   </Folder>
   <Folder Name="/November 2026/">
+    <Project Path="ClassLibrary1/ClassLibrary1.csproj" Id="4cd43780-9e85-48c0-b178-51e18a4b096a" />
     <Project Path="ConsoleNet11CodeApp1/ConsoleNet11CodeApp1.csproj" Id="245e7026-cb65-4b82-ba68-e0acf2ad9c69" />
     <Project Path="Net11CodeApp/Net11CodeApp.csproj" Id="02ad7740-9b0b-48ff-b428-058a9543d5bc" />
     <Project Path="WinFormsApp1/WinFormsApp1.csproj" Id="12ea4473-9b40-4e5b-913b-5bd5c30b0315" />

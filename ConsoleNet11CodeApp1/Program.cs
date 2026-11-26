@@ -83,11 +83,12 @@ internal partial class Program
         SpectreConsoleHelpers.PrintPink();
         
         using var document = JsonDocument.Parse(File.ReadAllText("appsettings.json"));
-
-        string connectionString = document.RootElement
-                [nameof(AppSettings.ConnectionStrings)]
-            [nameof(ConnectionStrings.MainConnection)]
+        var connectionString = document
+            .RootElement
+            .GetProperty(nameof(AppSettings.ConnectionStrings))
+            .GetProperty(nameof(ConnectionStrings.MainConnection))
             .GetString()!;
+        
         return connectionString;
     }
 

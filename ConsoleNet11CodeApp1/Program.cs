@@ -1,9 +1,10 @@
-﻿using System.Text.Json;
+﻿using ClassLibrary1;
 using ConsoleNet11CodeApp1.Classes;
 using ConsoleNet11CodeApp1.Classes.Core;
 using ConsoleNet11CodeApp1.Models;
 using Serilog;
 using Spectre.Console;
+using System.Text.Json;
 
 namespace ConsoleNet11CodeApp1;
 
@@ -14,10 +15,17 @@ internal partial class Program
         EmployeeOrManager employee = new Employee("John", "Doe");
         EmployeeOrManager manager = new Manager("Jane", "Smith", "Sales");
 
+
+        ReferenceIncrementer.Instance.Count = 400;
+        for (int index = 0; index < 5; index++)
+        {
+            Console.WriteLine(ReferenceIncrementer.Instance.GetReferenceValue());
+        }
+
         //GenerateNext();
 
-        IndexerDemo();
-        
+        //IndexerDemo();
+
         //ClosedHierarchyProcessSensorsAndReports();
         //DisplayWithIndex();
         //UnionHandleProductLookup();
@@ -83,10 +91,9 @@ internal partial class Program
         SpectreConsoleHelpers.PrintPink();
         
         using var document = JsonDocument.Parse(File.ReadAllText("appsettings.json"));
-        var connectionString = document
-            .RootElement
-            .GetProperty(nameof(AppSettings.ConnectionStrings))
-            .GetProperty(nameof(ConnectionStrings.MainConnection))
+
+        var connectionString = document.RootElement
+                [nameof(AppSettings.ConnectionStrings)][nameof(ConnectionStrings.MainConnection)]
             .GetString()!;
         
         return connectionString;

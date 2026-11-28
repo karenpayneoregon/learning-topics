@@ -65,6 +65,10 @@
       "path": "HideShowPasswordSample_1\\index.html"
     },
     {
+      "name": "JsonElementExtensions.cs",
+      "path": "ClassLibrary1\\JsonElementExtensions.cs"
+    },
+    {
       "name": "PageHelpers.cs",
       "path": "EnvionmentSample\\Classes\\PageHelpers.cs"
     },

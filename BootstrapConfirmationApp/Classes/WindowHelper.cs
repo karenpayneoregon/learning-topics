@@ -1,11 +1,17 @@
 ﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-// ReSharper disable SuggestVarOrType_Elsewhere
-#pragma warning disable CA1806
 
 namespace BootstrapConfirmationApp.Classes;
 
+/// <summary>
+/// Provides utility methods for managing and interacting with application windows, 
+/// including console windows and process main windows.
+/// </summary>
+/// <remarks>
+/// This static class contains methods for bringing processes to the foreground, 
+/// managing console window titles, and handling specific scenarios for Windows environments.
+/// </remarks>
 public static class WindowHelper
 {
 

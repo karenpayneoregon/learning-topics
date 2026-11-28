@@ -1,4 +1,4 @@
-﻿@model (string Message, string ButtonText, string Title)
+﻿@model (string Message, string ButtonText, string Title, bool CenterMessageText)
 
 @* 
     This partial page defines a Bootstrap modal dialog intended to display an alert message to the user. 
@@ -28,8 +28,9 @@
                     <h5 class="modal-title" id="alertModalLabel">@Model.Title</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-
-                <div class="modal-body">
+                
+                @* Note: Center the message text if CenterMessageText is true *@
+                <div class="modal-body@(Model.CenterMessageText ? " text-center" : "")">
                     @Model.Message
                 </div>
                 

@@ -1,0 +1,118 @@
+﻿
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>Bootstrap 6 Examples</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+    <script src="lib/debugHelper.js"></script>
+
+    <link rel="shortcut icon" href="#">
+</head>
+<body>
+
+    <main>
+        <div class="container">
+            <div style="max-width: 10em; margin-top: 10em">
+
+                <button type="button"
+                        class="btn theme-primary btn-outline btn-sm position-fixed top-0 end-0 m-3"
+                        id="themeButton">
+                    <img src="Lib/svg/circle-half.svg" />
+                </button>
+
+                <div id="div1" class="p-3 bg-body fg-body" data-bs-theme="dark">
+                    <label class="form-label" for="date1">Date picker</label>
+                    <input class="form-control mb-3" id="date1" type="date">
+                    <button type="button"
+                            class="btn theme-primary btn-outline"
+                            id="showDateButton">
+                        Show date
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <dialog id="dateDialog" class="rounded border shadow p-4 bg-body fg-body">
+
+        <h5 class="mb-3">Selected date</h5>
+
+        <p id="selectedDate" class="mb-4"></p>
+
+        <form method="dialog">
+            <button type="submit"
+                    class="btn theme-primary btn-outline">
+                Close
+            </button>
+        </form>
+
+    </dialog>
+    <script type="module"
+            src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+            crossorigin="anonymous">
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            document.getElementById("showDateButton")
+                .addEventListener("click", showDate);
+
+            console.log(`Bootstrap mode ${document.documentElement.getAttribute("data-bs-theme")}`);
+            document.getElementById("themeButton").addEventListener("click", toggleTheme);
+
+            // set the theme based on localStorage value or default to light
+            const theme = localStorage.getItem("theme") ?? "light";
+
+            document.documentElement.setAttribute("data-bs-theme", theme);
+            document.getElementById("div1").setAttribute("data-bs-theme", theme);
+
+            document.addEventListener("keydown", (event) => {
+
+                if (event.key === "1" && event.altKey && event.ctrlKey) {
+                    $debugHelper.toggle(true);
+                }
+
+            });
+
+
+
+        });
+
+        // toggle the theme between light and dark
+        function toggleTheme() {
+            const html = document.documentElement;
+            const div1 = document.getElementById("div1");
+
+            const currentTheme = html.getAttribute("data-bs-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+            html.setAttribute("data-bs-theme", newTheme);
+            div1.setAttribute("data-bs-theme", newTheme);
+
+            localStorage.setItem("theme", newTheme);
+        }
+
+        function showDate() {
+
+            const date = document.getElementById("date1").value;
+            const dialog = document.getElementById("dateDialog");
+            const selectedDate = document.getElementById("selectedDate");
+
+            selectedDate.textContent = date
+                ? new Date(`${date}T00:00:00`).toLocaleDateString()
+                : "No date selected.";
+
+            dialog.showModal();
+        }
+
+    </script>
+
+</body>
+</html>

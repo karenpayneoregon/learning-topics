@@ -13,7 +13,7 @@ namespace ConsoleApp1
         }
     }
     public static class NumberBaseHelper<TSelf>
-        where TSelf : INumber<TSelf>
+        where TSelf : INumberBase<TSelf>
     {
         public static TSelf One => TSelf.One;
 

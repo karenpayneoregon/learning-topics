@@ -123,6 +123,7 @@
   </Folder>
   <Folder Name="/Experiments/">
     <Project Path="AssemblyApp/AssemblyApp.csproj" />
+    <Project Path="ConsoleApp1/ConsoleApp1.csproj" Id="8d012a67-af46-46c1-8fe8-5eef97ee5bb4" />
     <Project Path="DirectoryHelperSample1/DirectoryHelperSample1.csproj" />
     <Project Path="DirectoryHelperSample2/DirectoryHelperSample2.csproj" />
     <Project Path="IsEvenIsOddApp/IsEvenIsOddApp.csproj" Id="cd9a2d4f-4cab-4f7d-bb31-adb165b63567" />

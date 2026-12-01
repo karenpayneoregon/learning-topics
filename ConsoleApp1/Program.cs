@@ -7,8 +7,8 @@ namespace ConsoleApp1
     {
         static void Main(string[] args)
         {
-            Console.WriteLine(NumberBaseHelper<decimal>.IsEvenInteger(2.0m));
-            Console.WriteLine(NumberBaseHelper<decimal>.IsEvenInteger(3.0m));
+            Console.WriteLine(NumberBaseHelper<decimal>.IsEvenInteger(2.5m));
+            Console.WriteLine(NumberBaseHelper<decimal>.IsEvenInteger(3.10m));
             Console.ReadLine();
         }
     }
